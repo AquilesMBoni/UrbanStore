@@ -12,3 +12,4 @@ frontend/*.tsbuildinfo
 .idea/
 *.iml
 .vscode/
+/data/

@@ -65,7 +65,7 @@ export default function Cabecalho() {
               <input
                 id="busca-produtos"
                 type="search"
-                placeholder="Buscar peça, cargo, hoodie..."
+                placeholder="Buscar peças..."
                 autoComplete="off"
                 value={filtros.busca}
                 onChange={(e) => setFiltros({ busca: e.target.value })}

@@ -18,17 +18,32 @@
 > e nenhum dado de cartão é pedido. Os dados do formulário de entrega são gravados no SQLite local, então **não use
 > dados pessoais reais**. A API não tem login nem limite de requisições (veja [Limitações conhecidas](#limitações-conhecidas)).
 
-<!--
-## Capturas de tela
-
-Grave as imagens na pasta docs/ e tire este comentário. Sugestões: topo com parallax, título com spray,
-carrossel de logos, Lookbook, aba de vendas, sacola e checkout, e a mesma tela nos temas claro e escuro.
+<!-- Depois do deploy na Vercel, troque o comentário abaixo pelo link:
+<p align="center"><strong><a href="https://SEU-PROJETO.vercel.app">🔗 Ver demo online</a></strong></p>
+-->
 
 <p align="center">
-  <img src="docs/home.png" alt="Topo da loja com parallax" width="900">
+  <img src="docs/img/01-hero.png" alt="Topo da loja com parallax e título com efeito spray" width="900">
 </p>
--->
-▶️ [Assistir ao vídeo do topo](docs/home.mkv)
+
+## Capturas de tela
+
+| | |
+|---|---|
+| ![Categorias e carrossel de marcas](docs/img/02-categorias.png) | ![Catálogo com filtros no tema claro](docs/img/03-catalogo-claro.png) |
+| Categorias e carrossel infinito de marcas | Catálogo com busca e filtros (tema claro) |
+| ![Lookbook](docs/img/04-lookbook.png) | ![Aba de vendas da peça](docs/img/05-produto.png) |
+| Lookbook com "Comprar o look" | Aba de vendas com estoque por tamanho |
+| ![Sacola com cupom](docs/img/06-sacola.png) | ![Checkout](docs/img/07-checkout.png) |
+| Sacola com cupom, frete grátis e economia | Checkout com validação e máscaras |
+
+<p align="center">
+  <img src="docs/img/08-mobile-hero.png" alt="Topo no celular" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/img/09-mobile-catalogo.png" alt="Catálogo no celular" width="260">
+</p>
+
+▶️ [Vídeo do topo em movimento](docs/home.mkv) (download)
 
 
 
@@ -89,6 +104,17 @@ npm run dev
 
 Abra `http://localhost:3000`. Se a API estiver desligada, o site mostra um catálogo de exemplo e avisa no topo, mas a compra só funciona com o backend rodando.
 
+### Modo demonstração (sem backend)
+
+Com `NEXT_PUBLIC_DEMO_MODE=true` no `.env.local`, o front funciona sozinho: usa o catálogo de exemplo (`lib/fallback.ts`) e simula o cupom e o pedido no navegador, com as mesmas regras da API (`lib/demo.ts`). Nada é gravado. É o modo usado na demo online.
+
+### Deploy da demo na Vercel
+
+1. Em [vercel.com/new](https://vercel.com/new), importe este repositório.
+2. Em **Root Directory**, escolha `frontend` (o framework Next.js é detectado sozinho).
+3. Em **Environment Variables**, adicione `NEXT_PUBLIC_DEMO_MODE` = `true`.
+4. Clique em **Deploy** e coloque o link gerado no topo deste README.
+
 ### 3. Testar a compra
 
 1. Clique numa peça, escolha um tamanho e use **Comprar agora**.
@@ -111,6 +137,7 @@ cd frontend && npm run build  # compila e checa os tipos do TypeScript
 | | `urban.loja.cupom.codigo` / `.percentual` / `.desconto-maximo` | `URBAN10` / `10` / `50.00` |
 | | `urban.cors.origens` (variável `CORS_ORIGINS`) | `http://localhost:3000` |
 | `frontend/.env.local` | `NEXT_PUBLIC_API_URL` | `http://localhost:8080` |
+| | `NEXT_PUBLIC_DEMO_MODE` (`true` = sem backend, cupom e pedido simulados) | `false` |
 
 ## API
 
@@ -185,7 +212,7 @@ Erros seguem sempre o formato `{ "mensagem": "...", "campos": { ... } }`:
 
 ```text
 urban-store/
-├── docs/                              capturas de tela do README (adicione as suas)
+├── docs/img/                          capturas de tela do README
 ├── backend/                           API Spring Boot
 │   ├── pom.xml
 │   ├── data/                          banco SQLite (criado ao rodar, fora do Git)
@@ -227,7 +254,7 @@ urban-store/
     │   ├── Cabecalho.tsx              barra promocional e menu
     │   ├── Secoes.tsx                 newsletter e rodapé
     │   └── Aviso.tsx                  mensagem rápida na tela
-    ├── lib/                           cliente da API, tipos, cálculo da sacola, looks e catálogo de exemplo
+    ├── lib/                           cliente da API, tipos, cálculo da sacola, looks, catálogo de exemplo e modo demo
     └── public/                        ícone do site
 ```
 
@@ -249,7 +276,7 @@ urban-store/
 - [ ] Página própria por produto (`/produto/[id]`) para melhorar SEO e o compartilhamento.
 - [ ] Valores em centavos e migrações de banco com Flyway.
 - [ ] Upload das imagens dos produtos.
-- [ ] Deploy (Render ou Railway para a API, Vercel para o front).
+- [ ] Deploy da API (Render ou Railway). O front já tem modo demonstração para a Vercel.
 
 ## Problemas comuns
 
