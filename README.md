@@ -18,9 +18,9 @@
 > e nenhum dado de cartão é pedido. Os dados do formulário de entrega são gravados no SQLite local, então **não use
 > dados pessoais reais**. A API não tem login nem limite de requisições (veja [Limitações conhecidas](#limitações-conhecidas)).
 
-<!-- Depois do deploy na Vercel, troque o comentário abaixo pelo link:
-<p align="center"><strong><a href="https://SEU-PROJETO.vercel.app">🔗 Ver demo online</a></strong></p>
--->
+<p align="center"><strong><a href="https://urbanstore-frontend.vercel.app">🔗 Ver demo online</a></strong></p>
+
+> A demo online roda em **modo demonstração**: catálogo de exemplo, cupom e checkout simulados no navegador, sem gravar nada. Para a experiência completa (API Spring Boot e banco SQLite), rode o projeto localmente.
 
 <p align="center">
   <img src="docs/img/01-hero.png" alt="Topo da loja com parallax e título com efeito spray" width="900">
@@ -113,7 +113,7 @@ Com `NEXT_PUBLIC_DEMO_MODE=true` no `.env.local`, o front funciona sozinho: usa 
 1. Em [vercel.com/new](https://vercel.com/new), importe este repositório.
 2. Em **Root Directory**, escolha `frontend` (o framework Next.js é detectado sozinho).
 3. Em **Environment Variables**, adicione `NEXT_PUBLIC_DEMO_MODE` = `true`.
-4. Clique em **Deploy** e coloque o link gerado no topo deste README.
+4. Clique em **Deploy**. A demo atual está em https://urbanstore-frontend.vercel.app.
 
 ### 3. Testar a compra
 
