@@ -7,6 +7,7 @@ import { useLoja } from "./LojaProvider";
 import Preco from "./Preco";
 import ResumoTotais from "./ResumoTotais";
 import { api, ApiError } from "@/lib/api";
+import { DEMO, criarPedidoDemo } from "@/lib/demo";
 import { formatarPreco, mascaraCep, mascaraTelefone } from "@/lib/format";
 import type { Pagamento, Pedido } from "@/lib/types";
 
@@ -33,7 +34,7 @@ export default function Checkout() {
 }
 
 function FormCheckout() {
-  const { sacola, produtos, cupom, limparSacola, fecharCheckout, mostrarAviso } = useLoja();
+  const { sacola, produtos, regras, cupom, limparSacola, fecharCheckout, mostrarAviso } = useLoja();
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -72,20 +73,22 @@ function FormCheckout() {
 
     setEnviando(true);
     try {
-      const criado = await api<Pedido>("/api/pedidos", {
-        method: "POST",
-        body: {
-          ...campos,
-          nomeCliente: campos.nomeCliente.trim(),
-          email: campos.email.trim(),
-          pagamento,
-          cupom: cupom?.codigo ?? null,
-          itens: sacola,
-        },
-      });
+      const criado = DEMO
+        ? await criarPedidoDemo({ nomeCliente: campos.nomeCliente.trim(), pagamento, itens: sacola }, produtos, regras, cupom)
+        : await api<Pedido>("/api/pedidos", {
+            method: "POST",
+            body: {
+              ...campos,
+              nomeCliente: campos.nomeCliente.trim(),
+              email: campos.email.trim(),
+              pagamento,
+              cupom: cupom?.codigo ?? null,
+              itens: sacola,
+            },
+          });
       setPedido(criado);
       limparSacola();
-      router.refresh(); // busca o catálogo de novo, já com o estoque atualizado
+      if (!DEMO) router.refresh(); // busca o catálogo de novo, já com o estoque atualizado
     } catch (e) {
       if (e instanceof ApiError) {
         setErros({ ...(e.campos as Erros), geral: e.message });
@@ -103,11 +106,14 @@ function FormCheckout() {
     return (
       <div className="sucesso">
         <div className="sucesso-selo" aria-hidden="true">✓</div>
-        <span className="kicker">PEDIDO REGISTRADO COM SUCESSO</span>
+        <span className="kicker">{DEMO ? "PEDIDO SIMULADO COM SUCESSO" : "PEDIDO REGISTRADO COM SUCESSO"}</span>
         <h2 className="sucesso-codigo">#{pedido.codigo}</h2>
         <p className="sucesso-texto">
           Obrigado, {pedido.nomeCliente.split(" ")[0]}! Seu pedido de {formatarPreco(pedido.total)} via{" "}
-          {ROTULO_PAGAMENTO[pedido.pagamento]} foi gravado e o estoque das peças já foi atualizado.
+          {ROTULO_PAGAMENTO[pedido.pagamento]}{" "}
+          {DEMO
+            ? "foi simulado. Na versão completa, a API Spring Boot grava o pedido e baixa o estoque no SQLite."
+            : "foi gravado e o estoque das peças já foi atualizado."}{" "}
           Este é um projeto demonstrativo: nenhuma cobrança real foi feita.
         </p>
         <ul className="sucesso-itens">

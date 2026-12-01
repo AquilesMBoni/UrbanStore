@@ -4,6 +4,7 @@ import {
   createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode,
 } from "react";
 import { api } from "@/lib/api";
+import { DEMO, validarCupomDemo } from "@/lib/demo";
 import { formatarPreco } from "@/lib/format";
 import { montarLook, type Look } from "@/lib/looks";
 import { ajustarAoEstoque, calcularTotais, estoqueDoTamanho, limiteDoTamanho } from "@/lib/sacola";
@@ -249,7 +250,9 @@ export default function LojaProvider({ produtos, regras, offline, children }: Pr
     if (!c) return { ok: false, mensagem: "Digite um código de cupom." };
     if (cupom?.codigo === c) return { ok: false, mensagem: "Este cupom já está aplicado." };
     try {
-      const valido = await api<Cupom>("/api/cupons/validar", { method: "POST", body: { codigo: c } });
+      const valido = DEMO
+        ? await validarCupomDemo(c, regras)
+        : await api<Cupom>("/api/cupons/validar", { method: "POST", body: { codigo: c } });
       setCupom(valido);
       return {
         ok: true,

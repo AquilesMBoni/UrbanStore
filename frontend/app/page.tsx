@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { DEMO } from "@/lib/demo";
 import { produtosFallback, regrasFallback } from "@/lib/fallback";
 import type { Produto, Regras } from "@/lib/types";
 import Aviso from "@/components/Aviso";
@@ -18,6 +19,7 @@ import { Newsletter, Rodape } from "@/components/Secoes";
 export const dynamic = "force-dynamic";
 
 async function carregar() {
+  if (DEMO) return { produtos: produtosFallback, regras: regrasFallback, offline: true };
   try {
     const [produtos, regras] = await Promise.all([
       api<Produto[]>("/api/produtos", { cache: "no-store" }),
@@ -34,7 +36,11 @@ export default async function Home() {
 
   return (
     <LojaProvider produtos={produtos} regras={regras} offline={offline}>
-      {offline && (
+      {DEMO ? (
+        <p className="aviso-demo">
+          Demo de portfólio · checkout simulado, nenhum dado é enviado.
+        </p>
+      ) : offline && (
         <p className="aviso-offline" role="status">
           API desligada: mostrando o catálogo de exemplo (a compra só funciona com o backend). Rode o backend no IntelliJ.
         </p>
